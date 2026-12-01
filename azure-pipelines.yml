@@ -1,0 +1,25 @@
+trigger: none
+pr: none
+
+parameters:
+- name: testMode
+  displayName: Test mode
+  type: string
+  default: smoke
+  values:
+  - smoke
+  - full
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.12'
+  displayName: Set up Python
+
+- script: python demo.py --mode "${{ parameters.testMode }}"
+  displayName: Run demo checks
